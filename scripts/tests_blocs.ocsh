@@ -1,0 +1,46 @@
+# Tests du mode script : blocs imbriqués, else, for sur $(...), while
+# Lancer avec :  ./code/ocsh scripts/tests_blocs.ocsh
+# blocs imbriqués + else
+for N in 1 2 3
+do
+    if test $N -eq 2
+    then
+        say "deux !"
+    else
+        say "N = $N"
+    fi
+done
+# for sur une substitution (un tour par fichier)
+newdir rep
+newfile rep/a.txt
+newfile rep/b.txt
+for F in $(list rep)
+do
+    say "Fichier : $F"
+done
+del -r rep
+# while imbriqué dans for
+for L in A B
+do
+    J=1
+    while test $J -le 2
+    do
+        say "$L$J"
+        J=$(expr $J + 1)
+    done
+done
+# condition avec un pipe et une commande normale
+if say bonjour -> grep -q jour
+then
+    say "le pipe a trouvé 'jour'"
+fi
+if false
+then
+    say "jamais"
+fi
+say "apres if faux sans else : $?"
+while false
+do
+    say "jamais"
+done
+say "fin"

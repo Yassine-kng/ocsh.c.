@@ -1,0 +1,30 @@
+# Lancer avec :  ./code/ocsh scripts/demo.ocsh
+# demo.ocsh : démonstration du mode script d'ocsh
+
+say "=== Début du script ==="
+newfile test.txt
+
+# if : la condition est une commande (0 = vrai)
+if test -f test.txt
+then
+    say "test.txt existe"
+else
+    say "test.txt est absent"
+fi
+
+# for : une variable prend chaque valeur de la liste
+for NOM in Ali Sara Youssef
+do
+    say "Bonjour $NOM"
+done
+
+# while : on compte avec expr et la substitution $(...)
+I=1
+while test $I -le 3
+do
+    say "Tour $I"
+    I=$(expr $I + 1)
+done
+
+del test.txt
+say "=== Fin, dernier code : $? ==="
